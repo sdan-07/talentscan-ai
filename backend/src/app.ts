@@ -27,6 +27,9 @@ app.get("/{*path}", (_, res) => {
   res.sendFile(path.resolve("public", "index.html"));
 });
 
+//health check
+app.get('/health', (req, res) => res.status(200).send('ok'));
+
 app.use(errorMiddleware);
 
 
